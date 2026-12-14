@@ -21,7 +21,7 @@ searchForm.addEventListener('submit', (event) => {
 // fetch movies from OMDB API
 
 async function fetchMovies(searchTerm) {
-  const response = await fetch(`https:www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
+  const response = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`);
   const data = await response.json();
 
   if (data.Response === 'True') {
