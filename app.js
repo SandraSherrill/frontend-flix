@@ -30,8 +30,7 @@ async function loadMovies() {
 
 searchForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  const searchTerm = searchInput.value.trim();
-  fetchMovies(searchTerm);
+  loadMovies();
 });
 
 // fetch movies from OMDB API
