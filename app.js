@@ -4,19 +4,35 @@ const searchInput = document.querySelector('#searchInput');
 const moviesGrid = document.querySelector('#moviesGrid');
 const resultsInfo = document.querySelector('#resultsInfo');
 const sortSelect = document.querySelector('#sortSelect');
+const moviesWrapper = document.querySelector('.movies');
+
+
 
 let currentMovies = [];
 
+
+// movies wrapper loading spinner
+const loadingSpinner = document.createElement('div');
+loadingSpinner.classList.add('movies__loading--spinner');
+
+
+
+// show movies wrapper when search form is submitted
+async function loadMovies() {
+  moviesWrapper.classList.add('is-loading');
+
+  await fetchMovies(searchInput.value.trim());
+
+  moviesWrapper.classList.remove('is-loading');
+}
 
 // event listener for search form submission
 
 searchForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const searchTerm = searchInput.value.trim();
-    fetchMovies(searchTerm);
-  }
-);
-  
+  fetchMovies(searchTerm);
+});
 
 // fetch movies from OMDB API
 
